@@ -2068,3 +2068,389 @@ button[type="submit"]:hover {
     border: 2px solid #4ea5a1;
     border-radius: 50%;
 }       
+
+
+
+/* =========================================
+   PROFESSIONAL RESPONSIVE STYLES
+   Вставить в самый конец CSS файла
+   ========================================= */
+
+/* 1. Глобальные улучшения для мобильных */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Красивый скроллбар для таблиц */
+.cmnx-main-table::-webkit-scrollbar,
+.xjh-pricing-table::-webkit-scrollbar {
+    height: 8px;
+}
+.cmnx-main-table::-webkit-scrollbar-track,
+.xjh-pricing-table::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+.cmnx-main-table::-webkit-scrollbar-thumb,
+.xjh-pricing-table::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+.cmnx-main-table::-webkit-scrollbar-thumb:hover,
+.xjh-pricing-table::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-orange);
+}
+
+
+/* =========================================
+   TABLET (Планшеты и маленькие ноутбуки: < 1024px)
+   ========================================= */
+@media (max-width: 1024px) {
+    /* Оптимизация шрифтов */
+    .brand-name { font-size: 36px; }
+    .hero-title { font-size: 24px; }
+    
+    /* Hero секция */
+    .hero {
+        flex-direction: column-reverse; /* Картинка сверху на мобильных часто выглядит лучше, но тут оставим текст сверху */
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    .hero-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-image-wrapper {
+        max-width: 80%;
+        margin: 0 auto;
+    }
+
+    /* CMNX Таблица - Адаптация */
+    .cmnx-wrapper {
+        flex-direction: column;
+        align-items: center;
+        padding: 0 20px;
+        gap: 20px;
+    }
+
+    /* Делаем таблицу скроллящейся, сохраняя сетку */
+    .cmnx-main-table {
+        display: block; /* Важно для скролла */
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        border-radius: 8px;
+        border: 1px solid var(--border-color-cmnx);
+    }
+    
+    /* Внутренняя сетка теперь имеет фиксированную ширину, чтобы вызвать скролл */
+    .cmnx-main-table {
+        display: grid;
+        /* Минимальная ширина, чтобы контент не сжимался */
+        min-width: 700px; 
+    }
+
+    /* Карточка HubSpot над таблицей */
+    .cmnx-hubspot-card {
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        flex-direction: row;
+        margin-top: 0;
+        height: auto;
+        overflow-x: auto;
+    }
+
+    .cmnx-hubspot-inner {
+        flex-direction: row;
+        width: 100%;
+        border: none;
+    }
+
+    .cmnx-hubspot-header, .cmnx-hubspot-row {
+        flex: 1;
+        width: auto;
+        padding: 10px;
+        height: auto;
+        min-height: 60px;
+        border-bottom: none;
+        border-right: 1px solid rgba(255,255,255,0.3);
+    }
+}
+
+
+/* =========================================
+   MOBILE (Телефоны: < 768px)
+   ========================================= */
+@media (max-width: 768px) {
+
+    /* --- ШАПКА --- */
+    header {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 20px;
+    }
+
+    .logo {
+        width: 100%;
+        justify-content: space-between; /* Лого слева, кнопка справа (если нужно) или лого центр */
+        gap: 0;
+        margin-bottom: 15px;
+    }
+    
+    .logo img { padding-left: 0; }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 25px;
+        padding: 0;
+    }
+    
+    .header-btn {
+        margin-top: 10px;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* --- HERO --- */
+    .hero { margin: 30px auto; padding: 0 20px; }
+    
+    .pricing-wrapper {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .badge { margin-right: 0; margin-bottom: 5px; }
+    
+    .brand-name {
+        font-size: 28px;
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .main-cta {
+        width: 100%;
+        font-size: 18px;
+        padding: 15px;
+        justify-content: space-between;
+    }
+    
+    .hero-image-inner { height: 350px; }
+
+    /* --- ПРОБЛЕМЫ И КАРТОЧКИ --- */
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .problem-card { width: 100%; max-width: 400px; }
+
+    /* --- FEATURE BOX --- */
+    .feature-content-wrapper {
+        flex-direction: column;
+        padding: 25px 15px;
+    }
+    
+    .feature-text { font-size: 14px; text-align: left; }
+    
+    /* Таблицу цен делаем скроллящейся */
+    .pricing-table-wrapper { /* Если обертки нет в HTML, таблица сама будет скроллиться если добавить стиль ниже */
+        width: 100%;
+        overflow-x: auto;
+    }
+    .pricing-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        width: 100%;
+    }
+
+    /* --- ДИАГРАММЫ (FLOW) --- */
+    .flow-main-area {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .flow-col-left, .flow-col-center, .flow-col-right {
+        width: 100%;
+        min-width: unset;
+    }
+
+    /* Скрываем сложные декоративные линии, оставляем чистый вертикальный поток */
+    .line-corner, 
+    .center-oval::before, .center-oval::after,
+    .flow-col-right .oval:last-child::before,
+    .flow-col-right .oval:last-child::after,
+    .diagram-connectorgh, .card-columngh::before, .card-columngh::after {
+        display: none !important;
+    }
+    
+    .center-oval { margin: 20px 0; }
+    
+    /* Добавляем маленькие стрелочки вниз между блоками для красоты */
+    .oval::after {
+        display: none; /* Убираем старые стрелки */
+    }
+    .flow-col-left .oval { margin-bottom: 20px; }
+    .flow-col-left .oval:not(:last-child)::before {
+        content: "↓";
+        position: absolute;
+        bottom: -22px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #D8663A;
+        font-weight: bold;
+    }
+
+    /* --- GRID CONTAINER --- */
+    .grid-container, .grid-containerlk {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-visual {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 30px;
+        padding-bottom: 20px;
+    }
+    
+    .arrow-icon {
+        transform: rotate(90deg); /* Поворачиваем стрелку вниз */
+        margin: 10px 0;
+    }
+
+    /* --- СЕКЦИЯ VB (Timeline) --- */
+    .vb-container {
+        margin-left: 0;
+        margin: 0 auto 60px;
+        padding: 0 15px;
+    }
+    
+    /* Сохраняем вертикальную линию, но делаем компактнее */
+    .vb-timeline-left {
+        width: 50px;
+        min-width: 50px;
+        margin-right: 15px;
+    }
+    
+    .vb-icon-circle img {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .vb-step-label { font-size: 10px; }
+
+    /* --- ТАБЛИЦА XJH --- */
+    .xjh-pricing-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .xjh-calc-row {
+        flex-direction: column;
+        gap: 25px;
+    }
+    
+    .xjh-arrow-triangle {
+        transform: rotate(90deg);
+        margin: 5px 0;
+    }
+    .xjh-arrow-triangle::before { display: none; }
+
+    /* --- КАРТОЧКИ MNBX --- */
+    .mnbx-cards-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .mnbx-card { width: 100%; max-width: 400px; }
+
+    /* --- ФОРМА --- */
+    .container-ixz { padding: 25px 15px; }
+    .form-grid-ixz { grid-template-columns: 1fr; gap: 20px; }
+    .form-group-ixz.full-width-ixz { grid-column: span 1; }
+    
+    button[type="submit"] {
+        width: 100%;
+        padding: 15px;
+    }
+
+    /* --- ПОДВАЛ (FOOTER) --- */
+    .containerre {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 30px;
+        width: 100%;
+    }
+    
+    .footer-brand {
+        align-items: center;
+        width: 100%;
+    }
+    
+    /* --- CMNX Mobile Tweaks --- */
+    .cmnx-hubspot-card {
+        flex-direction: column; /* На телефоне возвращаем вертикаль */
+        align-items: stretch;
+    }
+    .cmnx-hubspot-inner { flex-direction: column; }
+    .cmnx-hubspot-row, .cmnx-hubspot-header {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.3);
+        padding: 5px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE (Телефоны: < 480px)
+   ========================================= */
+@media (max-width: 480px) {
+    .header-btn { font-size: 12px; }
+    .hero-title { font-size: 22px; }
+    .brand-name { font-size: 24px; }
+    .brand-sub { font-size: 18px; }
+    
+    .speech-bubble {
+        padding: 10px 20px;
+        font-size: 14px;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .final-cta-section {
+        padding: 40px 15px;
+        border-radius: 0; /* Убираем скругление на всю ширину */
+        margin-left: -20px;
+        margin-right: -20px;
+        width: calc(100% + 40px);
+        max-width: unset;
+    }
+    
+    .cta-title { font-size: 24px; }
+    .cta-subtitle { font-size: 20px; }
+    
+    /* Растягиваем таблицу на всю ширину экрана */
+    .cmnx-wrapper {
+        width: 100vw;
+        margin-left: -20px;
+        padding: 0;
+    }
+    .cmnx-main-table {
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+    }
+}
