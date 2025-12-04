@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Table Design</title>
+    <style>
+        :root {
+            --primary-orange: #D8663A;
+            --light-bg: #fff5ef;
+            --text-color: #333;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+            background-color: #f9f9f9;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .xjh-container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .xjh-main-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .xjh-pricing-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--primary-orange);
+        }
+
+        .xjh-pricing-table th {
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 15px;
+            font-weight: normal;
+            font-size: 16px;
+            border-right: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .xjh-pricing-table th:last-child {
+            border-right: none;
+        }
+
+        .xjh-pricing-table td {
+            background-color: var(--light-bg);
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            border-top: 1px solid var(--primary-orange);
+            border-right: 1px solid var(--primary-orange);
+        }
+
+        .xjh-pricing-table td:last-child {
+            border-right: none;
+        }
+
+        .xjh-pricing-table td:first-child {
+            color: var(--primary-orange);
+            font-weight: normal;
+        }
+
+        .xjh-examples-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .xjh-sub-title {
+            color: var(--primary-orange);
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .xjh-calc-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .xjh-card-white {
+            background: white;
+            border: 1px solid var(--primary-orange);
+            border-radius: var(--border-radius);
+            padding: 15px 30px;
+            text-align: center;
+            width: 200px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .xjh-card-white .xjh-label {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .xjh-card-white .xjh-placeholder {
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .xjh-operator {
+            font-size: 24px;
+            color: #555;
+        }
+
+        .xjh-arrow-triangle {
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 15px solid #d46a2a;
+            position: relative;
+            margin: 0 10px;
+        }
+
+        .xjh-arrow-triangle::before {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 27px;
+            background: #D8663A;
+            border-radius: 2px;
+            top: 3px;
+            left: -15px;
+            transform: translateY(-50%);
+        }
+
+        .xjh-card-orange {
+            background: var(--primary-orange);
+            background: #E2893F;
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 15px 30px;
+            text-align: center;
+            width: 200px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .xjh-card-orange .xjh-text-top {
+            font-size: 12px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .xjh-card-orange .xjh-text-main {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .xjh-calc-row {
+                flex-direction: column;
+            }
+            .xjh-arrow-triangle {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="xjh-container">
+        <h1 class="xjh-main-title">－　サービス料金　－</h1>
+
+        <table class="xjh-pricing-table">
+            <thead>
+                <tr>
+                    <th>&lt;モデルプラン&gt;</th>
+                    <th>5ユーザー</th>
+                    <th>10ユーザー</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>初期設定費用</td>
+                    <td>¥350,000</td>
+                    <td>¥400,000</td>
+                </tr>
+                <tr>
+                    <td>月額利用料</td>
+                    <td>¥33,000</td>
+                    <td>¥50,000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="xjh-examples-section">
+            <h2 class="xjh-sub-title">料金事例が入ります</h2>
+
+            <div class="xjh-calc-row">
+                <div class="xjh-card-white">
+                    <span class="xjh-label">初期費用</span>
+                    <span class="xjh-placeholder">金額が入ります</span>
+                </div>
+                
+                <div class="xjh-operator">+</div>
+
+                <div class="xjh-card-white">
+                    <span class="xjh-label">月額費用</span>
+                    <span class="xjh-placeholder">金額が入ります</span>
+                </div>
+
+                <div class="xjh-arrow-triangle"></div>
+
+                <div class="xjh-card-orange">
+                    <span class="xjh-text-top">金額が入ります</span>
+                    <span class="xjh-text-main">総額</span>
+                </div>
+            </div>
+
+            <div class="xjh-calc-row">
+                <div class="xjh-card-white">
+                    <span class="xjh-label">初期費用</span>
+                    <span class="xjh-placeholder">金額が入ります</span>
+                </div>
+                
+                <div class="xjh-operator">+</div>
+
+                <div class="xjh-card-white">
+                    <span class="xjh-label">月額費用</span>
+                    <span class="xjh-placeholder">金額が入ります</span>
+                </div>
+
+                <div class="xjh-arrow-triangle"></div>
+
+                <div class="xjh-card-orange">
+                    <span class="xjh-text-top">金額が入ります</span>
+                    <span class="xjh-text-main">総額</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

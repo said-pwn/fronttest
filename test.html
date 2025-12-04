@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>業務効率をUPさせる機能が充実</title>
+<style>
+body {
+  background: #fff;
+  font-family: 'Yu Gothic', 'Meiryo', sans-serif;
+}
+
+.flow-container {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 12px;
+}
+
+.flow-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+  font-size: 35px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  gap: 20px;
+}
+
+.flow-line {
+  display: inline-block;
+  width: 25px;
+  height: 5px;
+  background: #14110F;
+}
+
+.flow-main-area {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 100px;
+  position: relative;
+  flex-wrap: wrap;
+  z-index: -1; /* отправляем линии и стрелки под контент */
+}
+
+/* Колонки */
+.flow-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: -1; /* отправляем линии и стрелки под контент */
+}
+.flow-col-left { min-width: 170px; }
+.flow-col-right { min-width: 185px; }
+
+/* Овалы – одинаковый стиль для всех */
+.oval, .center-oval, .bottom-oval {
+  border-radius: 30px;
+  padding: 10px 24px;
+  font-weight: 500;
+  text-align: center;
+  font-size: 14px;
+  border: 2px solid #D8663A;
+}
+
+/* Левые и правые оранжевые овалы */
+.oval {
+  background: #D8663A;
+  color: #fff;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: -1; /* отправляем линии и стрелки под контент */
+}
+.oval::after {
+  content: '';
+  position: absolute;
+  z-index: -1; /* отправляем линии и стрелки под контент */
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 14px 8px 0;
+  border-style: solid;
+  border-color: #D8663A transparent transparent transparent;
+}
+.oval.right::after {
+  left: auto;
+  right: 50%;
+  transform: translateX(50%);
+}
+
+/* Вертикальные линии и точки */
+.line-vertical {
+  width: 2px;
+  height: 30px;
+  background: #D8663A;
+  border-radius: 10px;
+  /* margin-bottom: 10px; */
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #D8663A;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+/* Блоки */
+.block {
+  background: #fff6f0;
+  border-radius: 31.57px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border-width: 0 2px 2px 2px;
+border-style: solid;
+border-color: #E9AD88;
+background: #FCF5F0;
+
+  padding-bottom: 20px;
+  /* padding: 20px; */
+}
+.block-title {
+  background: #E9AD88;
+  color: #863126;
+  font-size: 14px;
+  border-radius: 25px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  padding: 12.63px 25.26px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.block-inner {
+  background: #fff;
+  border: 1px solid #E9AD88;
+  border-radius: 13px;
+  padding: 5px 12px;
+  margin: 5px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #D8663A;
+  text-align: center;
+}
+
+/* Центр */
+.flow-col-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  z-index: -1; /* отправляем линии и стрелки под контент */
+  width: 180px;
+}
+
+.flow-col-right .oval:last-child::after {
+  content: "";
+  position: absolute;
+  z-index: -1; /* отправляем линии и стрелки под контент */
+  width: 2px;               /* толщина линии */
+  height: 100px;             /* длина вертикального сегмента */
+  background: #D8663A;
+  top: 100%;                 /* сразу под последним овальным бордером */
+  left: 50%;                 /* от центра овала */
+}
+
+/* Дополнительно поворот к центральному нижнему овалу через псевдоэлемент блока или через линию в центре */
+.flow-col-right .oval:last-child::before {
+  content: "";
+  position: absolute;
+  z-index: -1; /* отправляем линии и стрелки под контент */
+  width: 60px;               /* длина горизонтального сегмента */
+  height: 2px;               /* толщина линии */
+  background: #ea8956;
+  top: calc(100% + 100px);    /* сдвиг вниз по вертикали */
+  left: -60px;                /* сдвиг влево к центру */
+}
+
+/* Центральные овалы на уровне левых овальных бордеров */
+.center-oval {
+  background: #D8663A;
+  color: white;
+  border: 2px solid #D8663A;
+  margin-top: 112px;
+  margin-bottom: 276.5px;
+  border: none;
+  position: relative; 
+  z-index: -1; /* отправляем линии и стрелки под контент */     
+  padding: 10px 24px;       /* чтобы текст не прижимался */
+}
+
+/* Левая палочка */
+.center-oval::before {
+  content: "";
+  position: absolute;
+  left: -100px;              /* Длина линии + расстояние */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 90px;              /* длина палочки */
+  height: 2px;              /* толщина */
+  background: #D8663A;
+  border-radius: 2px;
+}
+
+/* Правая палочка */
+.center-oval::after {
+  content: "";
+  position: absolute;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 90px;
+  height: 2px;
+  background: #D8663A;
+  border-radius: 2px;
+}
+
+/* Линия от правого овала к нижнему центральному */
+.line-corner {
+  position: absolute;
+  width: 2px;        /* вертикальная часть */
+  height: 180px;
+  background: #D8663A;
+  top: 272px;        /* сдвиг вниз от верхнего края правой колонки */
+  left: 90px;       /* сдвиг от правого овала к центру */
+}
+
+/* Горизонтальная часть линии */
+.line-corner::after {
+  content: "";
+  position: absolute;
+  width: 232px; 
+        /* длина горизонтальной линии */
+  height: 2px;
+  background: #D8663A;
+  top: 100%;         
+  left: -230px;       /* отступ к центру */
+  /* border-radius: 2px; */
+}
+
+
+
+
+
+.bottom-oval {
+  color: white;
+  border: 2px solid #ea8956;
+  margin-top: 0;
+  border: none;
+  background-color: #D8663A;
+}
+
+.bottom-oval::after {
+    content: "";
+  position: absolute;
+  width: 150px; 
+        /* длина горизонтальной линии */
+  height: 2px;
+  background: #D8663A;
+  bottom: 19px;         
+  left: -112px;       /* отступ к центру */
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+  .flow-main-area { gap: 30px; }
+  .flow-col-center { width: 120px; }
+  .oval, .center-oval, .bottom-oval { padding: 8px 18px; font-size: 13px; }
+  .block { width: 120px; }
+}
+@media (max-width: 600px) {
+  .flow-main-area { flex-direction: column; align-items: center; gap: 20px; }
+  .oval, .center-oval, .bottom-oval { font-size: 12px; padding: 6px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="flow-container">
+  <div class="flow-title">
+    <span class="flow-line"></span>
+    業務効率をUPさせる機能が充実
+    <span class="flow-line"></span>
+  </div>
+  <div class="flow-main-area">
+    <!-- Левая колонка -->
+    <div class="flow-col flow-col-left">
+      <div class="oval">受注管理</div>
+      <div class="line-vertical"></div>
+      <div class="dot"></div>
+      <div class="oval">出荷管理</div>
+      <div class="line-vertical"></div>
+      <div class="dot"></div>
+      <div class="oval">発注管理</div>
+      <div class="line-vertical"></div>
+      <div class="dot"></div>
+      <div class="block">
+        <div class="block-title">債権管理</div>
+        <div class="block-inner">売上管理</div>
+        <div class="block-inner">売上管理</div>
+      </div>
+    </div>
+
+    <!-- Центр -->
+    <div class="flow-col flow-col-center">
+        
+        <div class="center-line">
+            
+      <div class="center-oval">在庫管理</div>
+    </div>
+    
+      <div class="bottom-oval">仕訳管理</div>
+    </div>
+
+    <!-- Правая колонка -->
+    <div class="flow-col flow-col-right">
+      <div class="oval right">発注管理</div>
+      <div class="line-corner"></div>
+      <div class="line-vertical"></div>
+      <div class="dot"></div>
+      <div class="block">
+        <div class="block-title">債務管理</div>
+        <div class="block-inner">仕入(入庫)</div>
+        <div class="block-inner">支払管理</div>
+      </div>
+    </div>
+  </div>
+</div>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparison Table</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+
+        :root {
+            --page-bg: #f2f8f9;
+            --text-dark: #333;
+            --header-bg: #2d6d70;
+            --label-bg: #dff0f0;
+            --border-color: #e5e5e5;
+            --hubspot-bg: #4ea5a1;
+            --row-h: 70px;
+            --header-h: 50px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--page-bg);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+      
+
+        h2 {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .cmnx-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            max-width: 1100px;
+            width: 100%;
+            justify-content: center;
+            background-color: #F4F9F8;
+        }
+
+        .cmnx-main-table {
+            flex: 3;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            overflow: hidden;
+        }
+
+        .cmnx-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-dark);
+            height: var(--row-h);
+            padding: 0 10px;
+            text-align: center;
+        }
+
+        .cmnx-cell:nth-child(4n) {
+            border-right: none;
+        }
+
+        .cmnx-cell.cmnx-header {
+            background-color: var(--header-bg);
+            color: white;
+            font-weight: bold;
+            height: var(--header-h);
+            border-bottom: none;
+            font-size: 16px;
+        }
+
+        .cmnx-cell.cmnx-corner {
+            background-color: #F4F9F8;
+            border: none;
+            height: 50px;
+        }
+
+        .cmnx-cell.cmnx-label {
+            background-color: var(--label-bg);
+            color: #4a6b6c;
+            font-weight: bold;
+            border-right: 1px solid #fff;
+        }
+
+        .cmnx-price {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .cmnx-circle-icon {
+            width: 22px;
+            height: 22px;
+            border: 1px solid #555;
+            border-radius: 50%;
+        }
+
+        .cmnx-hubspot-card {
+            flex: 1;
+            max-width: 190px;
+            background-color: var(--hubspot-bg);
+            border-radius: 10px;
+            padding: 6px;
+            box-shadow: 0 10px 25px rgba(78, 165, 161, 0.4);
+            position: relative;
+            margin-top: -10px;
+        }
+
+        .cmnx-hubspot-inner {
+            border: 2px solid white;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .cmnx-hubspot-header {
+            background-color: rgba(51, 110, 109, 1);
+            height: calc(var(--header-h) + 10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid var(--hubspot-bg);
+        }
+
+        .cmnx-logo-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+        }
+
+        .cmnx-logo-img img {
+            padding-top: 0;
+            width: 100px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .cmnx-logo-img:empty::after {
+            content: "HubSpot";
+            font-weight: 800;
+            font-size: 22px;
+            color: #2e3f50;
+        }
+
+        .cmnx-hubspot-row {
+            height: var(--row-h);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+            font-size: 14px;
+            padding-bottom: 5px;
+        }
+
+        .cmnx-hubspot-row:last-child {
+            border-bottom: none;
+        }
+
+        .cmnx-h-main-text {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .cmnx-h-sub-text {
+            font-size: 10px;
+            margin-top: 4px;
+            opacity: 0.9;
+        }
+
+        .cmnx-double-circle {
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cmnx-double-circle::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border: 2px solid #4ea5a1;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>－　他社との違い　－</h2>
+
+    <div class="cmnx-wrapper">
+        
+        <div class="cmnx-main-table">
+            <div class="cmnx-cell cmnx-corner"></div>
+            <div class="cmnx-cell cmnx-header">A社</div>
+            <div class="cmnx-cell cmnx-header">B社</div>
+            <div class="cmnx-cell cmnx-header">C社</div>
+
+            <div class="cmnx-cell cmnx-label">初期費用</div>
+            <div class="cmnx-cell cmnx-price">¥252,450</div>
+            <div class="cmnx-cell cmnx-price">¥275,000</div>
+            <div class="cmnx-cell cmnx-price">¥165,000</div>
+
+            <div class="cmnx-cell cmnx-label">月額</div>
+            <div class="cmnx-cell cmnx-price">¥574,750</div>
+            <div class="cmnx-cell cmnx-price">¥624,800</div>
+            <div class="cmnx-cell cmnx-price">¥484,000</div>
+
+            <div class="cmnx-cell cmnx-label">開発費用</div>
+            <div class="cmnx-cell cmnx-price">¥574,750</div>
+            <div class="cmnx-cell cmnx-price">¥624,800</div>
+            <div class="cmnx-cell cmnx-price">¥484,000</div>
+
+            <div class="cmnx-cell cmnx-label">カスタマイズ性</div>
+            <div class="cmnx-cell"><div class="cmnx-circle-icon"></div></div>
+            <div class="cmnx-cell"><div class="cmnx-circle-icon"></div></div>
+            <div class="cmnx-cell"><div class="cmnx-circle-icon"></div></div>
+
+            <div class="cmnx-cell cmnx-label">基本機能</div>
+            <div class="cmnx-cell"><div class="cmnx-circle-icon"></div></div>
+            <div class="cmnx-cell"><div class="cmnx-circle-icon"></div></div>
+            <div class="cmnx-cell"><div class="cmnx-circle-icon"></div></div>
+
+            <div class="cmnx-cell cmnx-label">外部連携</div>
+            <div class="cmnx-cell"><div class="cmnx-circle-icon"></div></div>
+            <div class="cmnx-cell"><div class="cmnx-circle-icon"></div></div>
+            <div class="cmnx-cell"><div class="cmnx-circle-icon"></div></div>
+        </div>
+
+        <div class="cmnx-hubspot-card">
+            <div class="cmnx-hubspot-inner">
+                <div class="cmnx-hubspot-header">
+                    <span class="cmnx-logo-img"><img src="images/hubspot.png" alt=""></span>
+                </div>
+
+                <div class="cmnx-hubspot-row">
+                    <span class="cmnx-h-main-text">300,000円</span>
+                    <span class="cmnx-h-sub-text">毎月3社限定で0円</span>
+                </div>
+
+                <div class="cmnx-hubspot-row">
+                    <span class="cmnx-h-main-text">33,000円〜</span>
+                </div>
+
+                <div class="cmnx-hubspot-row">
+                    <span class="cmnx-h-main-text">2,000,000円〜</span>
+                </div>
+
+                <div class="cmnx-hubspot-row">
+                    <div class="cmnx-double-circle"></div>
+                </div>
+
+                <div class="cmnx-hubspot-row">
+                    <div class="cmnx-double-circle"></div>
+                </div>
+
+                <div class="cmnx-hubspot-row">
+                    <div class="cmnx-double-circle"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+</body>
+</html>

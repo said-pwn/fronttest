@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies Layout</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f2f7f9;
+            font-family: 'Noto Sans JP', sans-serif;
+            color: #333;
+            box-sizing: border-box;
+        }
+
+        *, *::before, *::after {
+            box-sizing: inherit;
+        }
+
+        .mnbx-case-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mnbx-section-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .mnbx-cards-grid {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .mnbx-card {
+            background: #fff;
+            border-radius: 5px;
+            width: 340px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mnbx-card-image {
+            width: 100%;
+            height: 180px;
+            padding: 10px;
+            /* border-radius: 5px; */
+            position: relative;
+        }
+        
+        .mnbx-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mnbx-card-content {
+            padding: 20px;
+        }
+
+        .mnbx-card-tag {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: 5px solid #4A9C99;
+            background: #fff;
+            height: 40px;
+            min-width: 140px;
+            /* padding: 0 10px; */
+            margin-bottom: 15px;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .mnbx-card-tag img {
+            max-width: 100%;
+            max-height: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .mnbx-card-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            color: #1a1a1a;
+        }
+
+        .mnbx-card-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            color: black;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .mnbx-cards-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .mnbx-card {
+                width: 100%;
+                max-width: 340px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="mnbx-case-section">
+        <h2 class="mnbx-section-title">－　導入事例　－</h2>
+
+        <div class="mnbx-cards-grid">
+            
+            <article class="mnbx-card">
+                <div class="mnbx-card-image">
+                    <img src="images/cccrm.png" alt="Case Study 1">
+                </div>
+                <div class="mnbx-card-content">
+                    <div class="mnbx-card-tag">
+                        <img src="images/sdpay.png" alt="SB Payment Service">
+                    </div>
+                    <h3 class="mnbx-card-title">SBペイメントサービス様</h3>
+                    <p class="mnbx-card-desc">
+                        コンテンツが入りますコンテンツが入ります<br>
+                        コンテンツが入りますコンテンツが入ります<br>
+                        コンテンツが入りますコ
+                    </p>
+                </div>
+            </article>
+
+            <article class="mnbx-card">
+                <div class="mnbx-card-image">
+                    <img src="images/cccrm.png" alt="Case Study 2">
+                </div>
+                <div class="mnbx-card-content">
+                    <div class="mnbx-card-tag">
+                        <img src="images/sdpay.png" alt="SB Payment Service">
+                    </div>
+                    <h3 class="mnbx-card-title">SBペイメントサービス様</h3>
+                    <p class="mnbx-card-desc">
+                        コンテンツが入りますコンテンツが入ります<br>
+                        コンテンツが入りますコンテンツが入ります<br>
+                        コンテンツが入りますコ
+                    </p>
+                </div>
+            </article>
+
+            <article class="mnbx-card">
+                <div class="mnbx-card-image">
+                    <img src="images/cccrm.png" alt="Case Study 3">
+                </div>
+                <div class="mnbx-card-content">
+                    <div class="mnbx-card-tag">
+                        <img src="images/sdpay.png" alt="SB Payment Service">
+                    </div>
+                    <h3 class="mnbx-card-title">SBペイメントサービス様</h3>
+                    <p class="mnbx-card-desc">
+                        コンテンツが入りますコンテンツが入ります<br>
+                        コンテンツが入りますコンテンツが入ります<br>
+                        コンテンツが入りますコ
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+</body>
+</html>
